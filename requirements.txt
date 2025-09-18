@@ -6,3 +6,4 @@ dotenv
 httpx==0.27.2
 streamlit_chat
 langchain_google_genai
+youtubesearchpython
