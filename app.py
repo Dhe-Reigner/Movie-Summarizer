@@ -2,7 +2,8 @@
 
 import streamlit as st
 from streamlit_chat import message
-from langchain_openai import ChatOpenAI
+#from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import (
     ChatPromptTemplate,
     HumanMessagePromptTemplate,
@@ -14,14 +15,15 @@ import os
 
 # Load env variables
 load_dotenv()
-api_key = os.getenv("OPENAI_API_KEY")
+api_key = os.getenv("GOOGLE_API_KEY")
+
 
 # Function to summarize movie
 def generate_movie_summary(movie_title, api_key):
-    llm = ChatOpenAI(
-        model="gpt-3.5-turbo",
+    llm = ChatGoogleGenerativeAI(
+        model="gemini-2.5-flash",
         temperature=0.7,
-        openai_api_key=api_key
+        google_api_key=api_key
     )
 
     system_prompt = SystemMessagePromptTemplate.from_template("You are an intelligent movie summarizer")
