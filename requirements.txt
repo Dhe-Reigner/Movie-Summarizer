@@ -4,3 +4,4 @@ huggingface
 google-genai
 dotenv
 httpx==0.27.2
+streamlit_chat
